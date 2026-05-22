@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>粉丝日报 CSV 生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .workspace,
+      .topbar .status-pill {
+        display: none;
+      }
+
+      .daily-workspace {
+        margin-top: 0;
+      }
+
+      .section-title {
+        padding-top: 0;
+      }
+    </style>
+    <script src="./vendor/xlsx.full.min.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Mercedes-Benz Official Account</p>
+          <h1>粉丝日报 CSV 生成器</h1>
+        </div>
+        <div class="status-pill" id="libraryStatus">等待上传</div>
+      </header>
+
+      <section class="workspace">
+        <aside class="control-panel" aria-label="导出设置">
+          <label class="upload-zone" for="sourceFile">
+            <input id="sourceFile" type="file" accept=".xlsx,.xls,.csv" />
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8M5 20h14" /></svg>
+            </span>
+            <span class="upload-title">上传全量运营数据</span>
+            <span class="upload-name" id="fileName">.xlsx / .xls / .csv</span>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              年份
+              <input id="yearInput" type="number" min="2000" max="2099" value="2026" />
+            </label>
+            <label>
+              Campaign
+              <input id="campaignInput" type="text" value="2026品牌日常传播" />
+            </label>
+            <label>
+              开始日期
+              <input id="startDate" type="date" />
+            </label>
+            <label>
+              结束日期
+              <input id="endDate" type="date" />
+            </label>
+            <label>
+              ReportDate
+              <input id="reportDate" type="date" />
+            </label>
+            <label class="check-row">
+              <input id="autoReport" type="checkbox" checked />
+              <span>结束日 + 8 天</span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="exportButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
+              导出 CSV
+            </button>
+            <button id="resetButton" class="secondary" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6" /></svg>
+              重置
+            </button>
+          </div>
+
+          <div class="metric-strip">
+            <div>
+              <span id="sourceCount">0</span>
+              <small>原始行</small>
+            </div>
+            <div>
+              <span id="matchedCount">0</span>
+              <small>导出行</small>
+            </div>
+            <div>
+              <span id="blankColumnCount">14</span>
+              <small>留空列</small>
+            </div>
+          </div>
+        </aside>
+
+        <section class="preview-panel" aria-label="导出预览">
+          <div class="panel-head">
+            <div>
+              <h2>预览</h2>
+              <p id="rangeLabel">上传数据后选择周报范围</p>
+            </div>
+            <div class="file-output" id="outputName">Social_Data_Template_Content_OfficialAccount_Weekly_YYYYMMDD.csv</div>
+          </div>
+
+          <div class="notice" id="notice">
+            表头将保持客户模板 26 列；Link、Model、AID、推广前后与曝光相关字段按确认规则留空。
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>LaunchDate</th>
+                  <th>Content</th>
+                  <th>24h Views</th>
+                  <th>48h Views</th>
+                  <th>7d Views</th>
+                  <th>24h Eng.</th>
+                  <th>48h Eng.</th>
+                  <th>7d Eng.</th>
+                </tr>
+              </thead>
+              <tbody id="previewBody">
+                <tr>
+                  <td colspan="8" class="empty-state">暂无数据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="mapping-box">
+            <summary>字段映射</summary>
+            <div class="mapping-grid" id="mappingGrid"></div>
+          </details>
+        </section>
+      </section>
+
+      <section class="daily-workspace" aria-label="粉丝日报导出">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Followers Daily</p>
+            <h2>粉丝日报 CSV 生成器</h2>
+          </div>
+          <div class="file-output" id="dailyOutputName">Social_Data_Template_Followers_OfficialAccount_Daily_DOUYIN_YYYYMMDD.csv</div>
+        </div>
+
+        <div class="daily-grid">
+          <aside class="control-panel daily-controls">
+            <div class="form-grid">
+              <label>
+                粉丝日期
+                <input id="followerDate" type="date" />
+              </label>
+              <label>
+                粉丝数
+                <input id="followerCount" type="number" min="0" step="1" placeholder="5594625" />
+              </label>
+            </div>
+
+            <div class="button-row daily-button-row">
+              <button id="addFollowerRow" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                添加
+              </button>
+              <button id="exportDailyButton" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" /></svg>
+                导出日报
+              </button>
+              <button id="resetDailyButton" class="secondary" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6" /></svg>
+                重置
+              </button>
+            </div>
+
+            <div class="metric-strip two-up">
+              <div>
+                <span id="dailyRowCount">0</span>
+                <small>日报行</small>
+              </div>
+              <div>
+                <span id="dailyTitleDate">--</span>
+                <small>文件日期</small>
+              </div>
+            </div>
+          </aside>
+
+          <section class="preview-panel daily-preview">
+            <div class="panel-head">
+              <div>
+                <h2>日报预览</h2>
+                <p id="dailyRangeLabel">粉丝日期会写入 ReportDate；文件名日期为最大粉丝日期 + 1</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="daily-table">
+                <thead>
+                  <tr>
+                    <th>Owner</th>
+                    <th>Channel</th>
+                    <th>ReportDate</th>
+                    <th>Followers</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="dailyPreviewBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">暂无日报数据</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

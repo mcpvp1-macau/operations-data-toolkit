@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>运营数据工具合集</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7f4;
+        --surface: #ffffff;
+        --ink: #1c2430;
+        --muted: #667085;
+        --line: #d8ded6;
+        --teal: #087d78;
+        --teal-dark: #075f5b;
+        --coral: #bd4a32;
+        --shadow: 0 18px 45px rgba(34, 47, 62, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background: var(--bg);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      main {
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 34px 24px 42px;
+      }
+
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .eyebrow {
+        margin-bottom: 6px;
+        color: var(--coral);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .readme-link {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 15px;
+        color: var(--teal-dark);
+        background: #fff;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .tool-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .tool-card {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 260px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        color: inherit;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        text-decoration: none;
+      }
+
+      .tool-card:hover {
+        border-color: rgba(8, 125, 120, 0.45);
+        transform: translateY(-1px);
+      }
+
+      .tool-card span {
+        width: fit-content;
+        border-radius: 999px;
+        padding: 6px 10px;
+        color: var(--teal-dark);
+        background: #e6f4f2;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tool-card h2 {
+        margin: 18px 0 10px;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .tool-card p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .tool-card strong {
+        margin-top: 22px;
+        color: var(--teal);
+      }
+
+      .author {
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+        text-align: right;
+      }
+
+      @media (max-width: 900px) {
+        header,
+        .tool-grid {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Local Toolkit</p>
+          <h1>运营数据工具合集</h1>
+        </div>
+        <a class="readme-link" href="./README.md">查看维护文档</a>
+      </header>
+
+      <section class="tool-grid" aria-label="工具入口">
+        <a class="tool-card" href="./content-weekly/index.html">
+          <span>Content Weekly</span>
+          <div>
+            <h2>内容周报 CSV</h2>
+            <p>上传全量运营数据，选择周报时间范围，导出客户内容周报 CSV。</p>
+          </div>
+          <strong>打开工具</strong>
+        </a>
+
+        <a class="tool-card" href="./followers-daily/index.html">
+          <span>Followers Daily</span>
+          <div>
+            <h2>粉丝日报 CSV</h2>
+            <p>手动填写粉丝日期和粉丝数，支持一条或多条，按日报模板导出。</p>
+          </div>
+          <strong>打开工具</strong>
+        </a>
+
+        <a class="tool-card" href="./operations-data/index.html">
+          <span>Operations Data</span>
+          <div>
+            <h2>抖音作品数据转换</h2>
+            <p>将抖音后台作品原始 Excel 数据转换为最终统计表 K-AJ 区间数据。</p>
+          </div>
+          <strong>打开工具</strong>
+        </a>
+      </section>
+
+      <p class="author">开发者：Jimmy Shen From Macau</p>
+    </main>
+  </body>
+</html>
