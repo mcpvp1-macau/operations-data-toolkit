@@ -35,7 +35,7 @@ index.html
 ### 导出文件名
 
 ```text
-Social_Data_Template_Content_OfficialAccount_Weekly_YYYYMMDD.csv
+Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_YYYYMMDD.csv
 ```
 
 `YYYYMMDD` 来自页面上的 `ReportDate`。
@@ -76,7 +76,7 @@ Owner,Channel,Link,LandingPage,Model,AID,Campaign,Content,LaunchDate,ReportDate,
 
 - 非空导出行数：6 条。
 - `ReportDate`：`2026-05-18 = 46160`。
-- 文件名：`Social_Data_Template_Content_OfficialAccount_Weekly_20260518.csv`。
+- 文件名：`Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_20260518.csv`。
 - 表头顺序与样例一致。
 
 样例中的部分指标数值与当前全量表不是同一快照，工具按字段语义从当前导入表取值。

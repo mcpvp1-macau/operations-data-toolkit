@@ -29,7 +29,7 @@
 格式：
 
 ```text
-Social_Data_Template_Content_OfficialAccount_Weekly_YYYYMMDD.csv
+Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_YYYYMMDD.csv
 ```
 
 `YYYYMMDD` 来自页面上的 `ReportDate`。
@@ -37,7 +37,7 @@ Social_Data_Template_Content_OfficialAccount_Weekly_YYYYMMDD.csv
 例如样例周报文件名：
 
 ```text
-Social_Data_Template_Content_OfficialAccount_Weekly_20260518.csv
+Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_20260518.csv
 ```
 
 对应 `ReportDate = 2026-05-18 = Excel serial 46160`。
@@ -88,7 +88,7 @@ Owner,Channel,Link,LandingPage,Model,AID,Campaign,Content,LaunchDate,ReportDate,
 - 导出行数：6 条，与样例非空行数一致。
 - `LaunchDate`：`2026-05-04 = 46146`、`2026-05-05 = 46147`、`2026-05-06 = 46148`、`2026-05-08 = 46150`、`2026-05-10 = 46152`。
 - `ReportDate`：`2026-05-18 = 46160`，与样例一致。
-- 文件名：`Social_Data_Template_Content_OfficialAccount_Weekly_20260518.csv`，与样例一致。
+- 文件名：`Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_20260518.csv`，与样例一致。
 - 表头顺序：与样例完全一致。
 - 固定字段：`Owner=MB`、`Channel=Douyin`、`Campaign=2026品牌日常传播`，与样例一致。
 
@@ -183,7 +183,7 @@ Social_Data_Template_Followers_OfficialAccount_Daily_DOUYIN_20260520.csv
 1. `node --check index/app.js` 语法通过。
 2. 打开 `index.html` 无控制台错误。
 3. 内容周报样例范围 `2026-05-04` 至 `2026-05-10` 可导出 6 条。
-4. 内容周报文件名为 `Social_Data_Template_Content_OfficialAccount_Weekly_20260518.csv`。
+4. 内容周报文件名为 `Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_20260518.csv`。
 5. 粉丝日期 `2026-05-19`、粉丝数 `5594625` 可导出日报。
 6. 粉丝日报文件名为 `Social_Data_Template_Followers_OfficialAccount_Daily_DOUYIN_20260520.csv`。
 7. 粉丝日报重置不会清空内容周报区域。

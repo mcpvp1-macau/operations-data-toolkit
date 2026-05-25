@@ -459,7 +459,7 @@ function resetAll() {
   els.autoReport.checked = true;
   els.campaignInput.value = "2026品牌日常传播";
   els.libraryStatus.textContent = window.XLSX ? "准备就绪" : "解析库未加载";
-  els.outputName.textContent = "Social_Data_Template_Content_OfficialAccount_Weekly_YYYYMMDD.csv";
+  els.outputName.textContent = "Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_YYYYMMDD.csv";
   setNotice("表头将保持客户模板 26 列；Link、Model、AID、推广前后与曝光相关字段按确认规则留空。");
   render();
 }
@@ -482,7 +482,7 @@ function updateOutputName() {
 function buildOutputName() {
   const report = parseDateInput(els.reportDate.value);
   const suffix = report ? formatCompactDate(report) : "YYYYMMDD";
-  return `Social_Data_Template_Content_OfficialAccount_Weekly_${suffix}.csv`;
+  return `Social_Data_Template_Content_OfficialAccount_Weekly_DOUYIN_${suffix}.csv`;
 }
 
 function inferYearFromFileName(name) {
